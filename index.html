@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tasty Bites - Food Ordering Website</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <h1>🍽️ Tasty Bites</h1>
+    <a href="#cart" class="cart-link">🛒 Cart (<span id="cartCount">0</span>)</a>
+  </header>
+
+  <!-- ===== HERO / BANNER ===== -->
+  <section class="hero">
+    <h2>Feeling hungry? 😋</h2>
+    <p>Choose your favourite food and add it to your cart!</p>
+  </section>
+
+  <!-- ===== MAIN PART ===== -->
+  <main>
+
+    <!-- LEFT SIDE: Menu -->
+    <section class="menu">
+      <h2>Our Menu</h2>
+
+      <!-- Category buttons -->
+      <div class="filters">
+        <button onclick="showFood('All')" class="filter-btn active">All</button>
+        <button onclick="showFood('Pizza')" class="filter-btn">Pizza</button>
+        <button onclick="showFood('Burger')" class="filter-btn">Burger</button>
+        <button onclick="showFood('Indian')" class="filter-btn">Indian</button>
+        <button onclick="showFood('Snacks')" class="filter-btn">Snacks</button>
+        <button onclick="showFood('Drinks')" class="filter-btn">Drinks</button>
+      </div>
+
+      <!-- Food cards are added here by JavaScript -->
+      <div id="foodList" class="food-grid"></div>
+    </section>
+
+    <!-- RIGHT SIDE: Cart -->
+    <section class="cart" id="cart">
+      <h2>🛒 Your Cart</h2>
+
+      <!-- Cart items are added here -->
+      <div id="cartItems"></div>
+
+      <!-- Bill -->
+      <div class="bill">
+        <p>Subtotal: <span id="subtotal">₹0</span></p>
+        <p>GST (5%): <span id="gst">₹0</span></p>
+        <p class="total">Total: <span id="total">₹0</span></p>
+      </div>
+
+      <label for="customerName">Your Name</label>
+      <input type="text" id="customerName" placeholder="Enter your name">
+      <p id="message" class="message"></p>
+
+      <button class="order-btn" onclick="placeOrder()">Place Order</button>
+      <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+    </section>
+
+  </main>
+
+  <!-- ===== ORDER SUMMARY (shown after the order is placed) ===== -->
+  <div id="orderBox" class="order-box hidden">
+    <div class="order-content">
+      <h2>🎉 Order Placed!</h2>
+      <p id="thankYou"></p>
+      <h3>Order Summary</h3>
+      <div id="orderSummary"></div>
+      <p class="total">Total Paid: <span id="orderTotal"></span></p>
+      <p>Your food will arrive in 30 minutes 🛵</p>
+      <button class="order-btn" onclick="closeOrder()">Order More Food</button>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>Made with ❤️ using HTML, CSS and JavaScript</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
